@@ -1,0 +1,23 @@
+# .github/workflows/ci.yml
+name: CI Build and Test (Gradle)
+
+# 이 워크플로우의 실행 시점을 정의
+on:
+  push:
+    branches: [ "main", "feature/**" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    # Status Check 목록에 나타날 이름의 일부입니다. (전체 이름: ci / Build & Test)
+    name: Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # ... (생략된 내용은 이전 답변과 동일) ...
+
+      - name: Build and Test with Gradle
+        run: ./gradlew clean build
+
+    # ... (생략된 내용은 이전 답변과 동일) ...
