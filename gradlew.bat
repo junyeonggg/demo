@@ -54,6 +54,7 @@ echo location of your Java installation. 1>&2
 goto fail
 
 :findJavaFromJavaHome
+set JAVA_HOME=C:\Program Files\Java\jdk-17.0.17+10
 set JAVA_HOME=%JAVA_HOME:"=%
 set JAVA_EXE=%JAVA_HOME%/bin/java.exe
 
@@ -71,6 +72,7 @@ goto fail
 @rem Setup the command line
 
 set CLASSPATH=
+set JAVA_TOOL_OPTIONS=
 
 
 @rem Execute Gradle
@@ -79,7 +81,6 @@ set CLASSPATH=
 :end
 @rem End local scope for the variables with windows NT shell
 if %ERRORLEVEL% equ 0 goto mainEnd
-
 :fail
 rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
 rem the _cmd.exe /c_ return code!
